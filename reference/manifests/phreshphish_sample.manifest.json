@@ -1,0 +1,28 @@
+{
+  "dataset": "phreshphish/phreshphish",
+  "commit": "eca603e0ecd4f698f8d4d226c088659e72681239",
+  "collected_at": "2026-12-21T10:37:23.433735+00:00",
+  "seed": 2027,
+  "sampling": "per-class reservoir within bounded source prefix; balanced, not real prevalence",
+  "max_scan_per_split": 40000,
+  "counts": {
+    "train": {
+      "scanned": 40000,
+      "eligible": {
+        "0": 21725,
+        "1": 17925
+      },
+      "selected": 6000
+    },
+    "test": {
+      "scanned": 40000,
+      "eligible": {
+        "0": 21261,
+        "1": 18358
+      },
+      "selected": 4000
+    }
+  },
+  "csv_sha256": "902bf622503749eaba578d65a2f5a8551554ea1e3bccf039972942e4a76ef731",
+  "warning": "Data contains URL strings; keep local. Review upstream terms before redistributing."
+}

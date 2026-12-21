@@ -1,0 +1,51 @@
+SCRF phase 3 — aggregate results
+Actual environment: 3.15.0; scikit-learn 1.10.0
+All thresholds selected on source validation; paired intervals exploratory (previously inspected holdouts).
+P=Phresh within; A=Phresh to Deep; B=Deep chronological; C=Deep to Phresh.
+At the 1% validation cap, observed test FPR is NOT guaranteed <=1%.
+
+Combined lexical model (M3):
+study                  class  F1%    FPR%   Recall%  low-FPR test FPR%  low-FPR recall%
+P_phresh_within          LR    84.49  11.50    81.55         0.95            58.60
+P_phresh_within          RF    88.82   8.40    86.60         1.10            56.95
+P_phresh_within          HGB   88.61  11.20    88.45         1.10            70.80
+A_phresh_to_deep         LR    62.26  43.84    71.55        24.66            45.60
+A_phresh_to_deep         RF    66.27  44.62    78.96        21.58            38.39
+A_phresh_to_deep         HGB   67.20  45.74    81.38        26.87            51.01
+B_deep_chronological     LR    55.10  18.77    47.52         0.00             0.19
+B_deep_chronological     RF    65.23  15.99    58.68         0.38             8.66
+B_deep_chronological     HGB   64.95  15.39    57.94         0.00             1.04
+C_deep_to_phresh         LR    33.40   6.00    21.25         0.00             0.00
+C_deep_to_phresh         RF    49.46   5.45    34.65         0.15             2.60
+C_deep_to_phresh         HGB   41.79   7.70    28.45         0.00             0.00
+
+Archived DNS (B only; retrospective, snapshot dates unavailable)
+class / model                 F1%      FPR%    low-FPR test FPR%    low-FPR recall%
+LR   M3_combined_lexical         55.10    18.77           0.00              0.19
+LR   M4_archived_DNS             60.20    17.05           0.00              0.19
+LR   M4_missingness_only         55.13    18.77           0.00              0.19
+RF   M3_combined_lexical         65.23    15.99           0.38              8.66
+RF   M4_archived_DNS             69.78    15.35           0.32              9.62
+RF   M4_missingness_only         64.97    14.49           0.40              8.50
+HGB  M3_combined_lexical         64.95    15.39           0.00              1.04
+HGB  M4_archived_DNS             73.36    23.36           0.00              0.00
+HGB  M4_missingness_only         64.95    15.39           0.00              1.04
+
+Selected paired F1 effects (percentage points, 95% CI):
+P_phresh_within RF:M3_combined_lexical minus LR:M3_combined_lexical: +4.33 [+2.88, +6.03]
+P_phresh_within HGB:M3_combined_lexical minus LR:M3_combined_lexical: +4.12 [+2.75, +5.82]
+A_phresh_to_deep RF:M3_combined_lexical minus LR:M3_combined_lexical: +4.01 [+1.74, +7.40]
+A_phresh_to_deep HGB:M3_combined_lexical minus LR:M3_combined_lexical: +4.94 [+2.21, +8.53]
+B_deep_chronological RF:M3_combined_lexical minus LR:M3_combined_lexical: +10.12 [+6.79, +13.23]
+B_deep_chronological HGB:M3_combined_lexical minus LR:M3_combined_lexical: +9.85 [+6.59, +12.97]
+B_deep_chronological LR:M4_archived_DNS minus LR:M3_combined_lexical: +5.10 [+3.02, +7.50]
+B_deep_chronological LR:M4_archived_DNS minus LR:M4_missingness_only: +5.07 [+3.02, +7.48]
+B_deep_chronological LR:M4_missingness_only minus LR:M3_combined_lexical: +0.02 [-0.13, +0.17]
+B_deep_chronological RF:M4_archived_DNS minus RF:M3_combined_lexical: +4.55 [+2.52, +6.93]
+B_deep_chronological RF:M4_archived_DNS minus RF:M4_missingness_only: +4.81 [+2.68, +7.26]
+B_deep_chronological RF:M4_missingness_only minus RF:M3_combined_lexical: -0.26 [-1.17, +0.49]
+B_deep_chronological HGB:M4_archived_DNS minus HGB:M3_combined_lexical: +8.40 [+6.09, +10.96]
+B_deep_chronological HGB:M4_archived_DNS minus HGB:M4_missingness_only: +8.40 [+6.09, +10.96]
+B_deep_chronological HGB:M4_missingness_only minus HGB:M3_combined_lexical: +0.00 [+0.00, +0.00]
+C_deep_to_phresh RF:M3_combined_lexical minus LR:M3_combined_lexical: +16.07 [+12.93, +19.55]
+C_deep_to_phresh HGB:M3_combined_lexical minus LR:M3_combined_lexical: +8.39 [+5.22, +11.85]

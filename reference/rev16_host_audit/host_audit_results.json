@@ -1,0 +1,342 @@
+{
+  "status": "PASS",
+  "audit_sha256": "651513fff7b53f6f39ee396aa22047b8c5fa0ca701bbb4b41300212d2edd1f02",
+  "score_direction": "raw feature values, higher score => phishing (1); never flipped",
+  "cap_definition": "joint cap of total URLs per registered domain; both classes; label-blind hash priority",
+  "cap_seed": 2036,
+  "model_fits": 0,
+  "threshold_changes": 0,
+  "network_requests": 0,
+  "stage": "complete",
+  "source_hashes_verified": true,
+  "input_hashes_verified": true,
+  "partition_audits_verified": true,
+  "csv_columns": {
+    "Phresh": [
+      "url",
+      "label",
+      "source",
+      "source_split",
+      "collection_date",
+      "sample_id"
+    ],
+    "Deep": [
+      "url",
+      "label",
+      "source",
+      "first_seen",
+      "month",
+      "phase2_partition",
+      "archived_ttl",
+      "archived_ip_count"
+    ]
+  },
+  "raw_csv_label_counts": {
+    "Phresh": {
+      "0": 5000,
+      "1": 5000
+    },
+    "Deep": {
+      "0": 15000,
+      "1": 15000
+    }
+  },
+  "cohort_counts": {
+    "Phresh_train": {
+      "n": 2863,
+      "phishing": 1169,
+      "benign": 1694,
+      "domains": 2459
+    },
+    "Phresh_validation": {
+      "n": 717,
+      "phishing": 292,
+      "benign": 425,
+      "domains": 616
+    },
+    "Phresh_test": {
+      "n": 4000,
+      "phishing": 2000,
+      "benign": 2000,
+      "domains": 2629
+    },
+    "Deep_train": {
+      "n": 10865,
+      "phishing": 5509,
+      "benign": 5356,
+      "domains": 6045
+    },
+    "Deep_validation": {
+      "n": 5444,
+      "phishing": 2824,
+      "benign": 2620,
+      "domains": 2748
+    },
+    "Deep_test": {
+      "n": 8745,
+      "phishing": 3754,
+      "benign": 4991,
+      "domains": 7496
+    }
+  },
+  "partition_pairs": [
+    {
+      "a": "Phresh_train",
+      "b": "Phresh_validation",
+      "common_domains": 0,
+      "common_canonical_urls": 0
+    },
+    {
+      "a": "Phresh_train",
+      "b": "Phresh_test",
+      "common_domains": 0,
+      "common_canonical_urls": 0
+    },
+    {
+      "a": "Phresh_train",
+      "b": "Deep_train",
+      "common_domains": 0,
+      "common_canonical_urls": 0
+    },
+    {
+      "a": "Phresh_train",
+      "b": "Deep_validation",
+      "common_domains": 0,
+      "common_canonical_urls": 0
+    },
+    {
+      "a": "Phresh_train",
+      "b": "Deep_test",
+      "common_domains": 0,
+      "common_canonical_urls": 0
+    },
+    {
+      "a": "Phresh_validation",
+      "b": "Phresh_test",
+      "common_domains": 0,
+      "common_canonical_urls": 0
+    },
+    {
+      "a": "Phresh_validation",
+      "b": "Deep_train",
+      "common_domains": 0,
+      "common_canonical_urls": 0
+    },
+    {
+      "a": "Phresh_validation",
+      "b": "Deep_validation",
+      "common_domains": 0,
+      "common_canonical_urls": 0
+    },
+    {
+      "a": "Phresh_validation",
+      "b": "Deep_test",
+      "common_domains": 0,
+      "common_canonical_urls": 0
+    },
+    {
+      "a": "Phresh_test",
+      "b": "Deep_train",
+      "common_domains": 0,
+      "common_canonical_urls": 0
+    },
+    {
+      "a": "Phresh_test",
+      "b": "Deep_validation",
+      "common_domains": 0,
+      "common_canonical_urls": 0
+    },
+    {
+      "a": "Phresh_test",
+      "b": "Deep_test",
+      "common_domains": 0,
+      "common_canonical_urls": 0
+    },
+    {
+      "a": "Deep_train",
+      "b": "Deep_validation",
+      "common_domains": 0,
+      "common_canonical_urls": 0
+    },
+    {
+      "a": "Deep_train",
+      "b": "Deep_test",
+      "common_domains": 0,
+      "common_canonical_urls": 0
+    },
+    {
+      "a": "Deep_validation",
+      "b": "Deep_test",
+      "common_domains": 0,
+      "common_canonical_urls": 0
+    }
+  ],
+  "raw_labels_and_partitions_verified": true,
+  "raw_auc": {
+    "Deep_train": {
+      "host_digit_fraction": {
+        "auc": 0.9052621272461885,
+        "independent_pairwise_auc": 0.9052621272461886,
+        "max_formula_abs_difference": 0.0
+      },
+      "host_entropy": {
+        "auc": 0.7981413332599476,
+        "independent_pairwise_auc": 0.7981413332599476,
+        "max_formula_abs_difference": 0.0
+      }
+    },
+    "Deep_validation": {
+      "host_digit_fraction": {
+        "auc": 0.9320336321172934,
+        "independent_pairwise_auc": 0.9320336321172934,
+        "max_formula_abs_difference": 0.0,
+        "rev13_auc": 0.9320336321172934
+      },
+      "host_entropy": {
+        "auc": 0.9208734294920314,
+        "independent_pairwise_auc": 0.9208734294920312,
+        "max_formula_abs_difference": 0.0,
+        "rev13_auc": 0.9208734294920314
+      }
+    },
+    "Deep_test": {
+      "host_digit_fraction": {
+        "auc": 0.5654423300246249,
+        "independent_pairwise_auc": 0.5654423300246251,
+        "max_formula_abs_difference": 0.0
+      },
+      "host_entropy": {
+        "auc": 0.5931883837364368,
+        "independent_pairwise_auc": 0.5931883837364368,
+        "max_formula_abs_difference": 0.0
+      }
+    },
+    "Phresh_test": {
+      "host_digit_fraction": {
+        "auc": 0.60199575,
+        "independent_pairwise_auc": 0.60199575,
+        "max_formula_abs_difference": 0.0,
+        "rev13_auc": 0.60199575
+      },
+      "host_entropy": {
+        "auc": 0.738583625,
+        "independent_pairwise_auc": 0.738583625,
+        "max_formula_abs_difference": 0.0,
+        "rev13_auc": 0.738583625
+      }
+    }
+  },
+  "legacy_discrepancies": [],
+  "deep_validation_domain_concentration": {
+    "all": {
+      "urls": 5444,
+      "domains": 2748,
+      "largest_domain_urls": 2332,
+      "unique_domains_with_one_url": 2710,
+      "top_k": {
+        "1": {
+          "urls": 2332,
+          "share": 0.42836149889786923
+        },
+        "5": {
+          "urls": 2665,
+          "share": 0.489529757531227
+        },
+        "10": {
+          "urls": 2678,
+          "share": 0.4919177075679647
+        },
+        "20": {
+          "urls": 2698,
+          "share": 0.4955914768552535
+        }
+      }
+    },
+    "phishing": {
+      "urls": 2824,
+      "domains": 238,
+      "largest_domain_urls": 2332,
+      "unique_domains_with_one_url": 224,
+      "top_k": {
+        "1": {
+          "urls": 2332,
+          "share": 0.8257790368271954
+        },
+        "5": {
+          "urls": 2582,
+          "share": 0.9143059490084986
+        },
+        "10": {
+          "urls": 2592,
+          "share": 0.9178470254957507
+        },
+        "20": {
+          "urls": 2606,
+          "share": 0.9228045325779037
+        }
+      }
+    },
+    "benign": {
+      "urls": 2620,
+      "domains": 2511,
+      "largest_domain_urls": 85,
+      "unique_domains_with_one_url": 2487,
+      "top_k": {
+        "1": {
+          "urls": 85,
+          "share": 0.03244274809160305
+        },
+        "5": {
+          "urls": 95,
+          "share": 0.03625954198473282
+        },
+        "10": {
+          "urls": 105,
+          "share": 0.04007633587786259
+        },
+        "20": {
+          "urls": 125,
+          "share": 0.04770992366412214
+        }
+      }
+    }
+  },
+  "deep_validation_capped_auc": {
+    "1": {
+      "n": 2748,
+      "phishing": 238,
+      "benign": 2510,
+      "domains": 2748,
+      "auc": {
+        "host_digit_fraction": 0.5210812213331548,
+        "host_entropy": 0.5842780139944425
+      }
+    },
+    "5": {
+      "n": 2802,
+      "phishing": 262,
+      "benign": 2540,
+      "domains": 2748,
+      "auc": {
+        "host_digit_fraction": 0.5403686061188916,
+        "host_entropy": 0.6020864639057523
+      }
+    },
+    "10": {
+      "n": 2817,
+      "phishing": 272,
+      "benign": 2545,
+      "domains": 2748,
+      "auc": {
+        "host_digit_fraction": 0.5558751300127124,
+        "host_entropy": 0.6082182480064717
+      }
+    }
+  },
+  "limitations": [
+    "Checks original frozen local CSV labels and source code hashes, not independent upstream ground truth.",
+    "No URL/domain overlap across retained partitions does not rule out campaign, source or labeling artifacts.",
+    "Lexical host-only AUC and capped validation AUC are exploratory on already inspected cohorts.",
+    "Domain cap is applied jointly to both classes and is not a model or a threshold intervention."
+  ]
+}

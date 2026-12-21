@@ -1,0 +1,92 @@
+{
+  "protocol": "SCRF phase2 fixed-v2",
+  "protocol_amendment": {
+    "previous_protocol": "SCRF phase2 fixed-v1",
+    "date": "2026-12-21",
+    "reason": "Availability check only, before model fitting/evaluation. September and October 2022 cannot support binary evaluation.",
+    "raw_month_class_counts_user_audit": {
+      "2022-09": {
+        "benign": 1,
+        "phishing": 132986
+      },
+      "2022-10": {
+        "benign": 0,
+        "phishing": 99197
+      },
+      "2022-11": {
+        "benign": 422740,
+        "phishing": 66796
+      },
+      "2022-12": {
+        "benign": 413382,
+        "phishing": 68004
+      },
+      "2023-01": {
+        "benign": 425724,
+        "phishing": 58370
+      },
+      "2023-02": {
+        "benign": 264709,
+        "phishing": 44200
+      }
+    },
+    "source_total_rows": 18001121,
+    "old_test_design": "6 months x 1000 per class",
+    "new_test_design": "4 months x 1500 per class; unchanged total 12000",
+    "train_validation_unchanged": true
+  },
+  "dataset": "DeepInstinct/DeepURLBench",
+  "declared_revision": "945f24e377db6a605e6a43a18e479451d9c1e61d",
+  "source_parquet_sha256": "de344c0b7000483cca57fcbeb11a727dafe40fa670220e17567f008c5b120ff7",
+  "csv_sha256": "ec325ff0557bedd712d627b2bbfe9b855d1c1b3fbf65c59146565a4913de8032",
+  "download_file": "urls_with_dns.parquet",
+  "created_utc": "2026-12-21T11:36:30.204317+00:00",
+  "seed": 2030,
+  "raw_rows_scanned": 18001121,
+  "raw_labels": {
+    "benign": 11832549,
+    "mal": 1509147,
+    "phishing": 4659425
+  },
+  "eligible_before_url_audit": {
+    "train:0": 7004083,
+    "train:1": 2496133,
+    "validation:0": 1718451,
+    "validation:1": 1675890,
+    "2022-11:0": 422740,
+    "2022-11:1": 66796,
+    "2022-12:0": 413382,
+    "2022-12:1": 68004,
+    "2023-01:0": 425724,
+    "2023-01:1": 58370,
+    "2023-02:0": 264709,
+    "2023-02:1": 44200
+  },
+  "selected_before_url_audit": {
+    "train:0": 6000,
+    "train:1": 6000,
+    "validation:0": 3000,
+    "validation:1": 3000,
+    "2022-11:0": 1500,
+    "2022-11:1": 1500,
+    "2022-12:0": 1500,
+    "2022-12:1": 1500,
+    "2023-01:0": 1500,
+    "2023-01:1": 1500,
+    "2023-02:0": 1500,
+    "2023-02:1": 1500
+  },
+  "windows": {
+    "train": 6000,
+    "validation": 3000,
+    "2022-11": 1500,
+    "2022-12": 1500,
+    "2023-01": 1500,
+    "2023-02": 1500
+  },
+  "sample_note": "Uniform random priority per raw-record class and time stratum; not natural prevalence. Deduplication and grouping performed later.",
+  "dns_note": "Archived DNS values have no per-record capture timestamp; first_seen dates refer to URL observation. Not contemporaneous evidence.",
+  "python": "3.15.0",
+  "numpy": "2.5.5",
+  "pyarrow": "26.0.1"
+}

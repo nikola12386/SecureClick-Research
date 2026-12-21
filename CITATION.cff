@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the repository and the corresponding manuscript."
+title: "SecureClick Research: Cross-Dataset and Temporal Evaluation of Phishing URL Detection Under Strict False-Positive Constraints"
+type: software
+authors:
+  - family-names: "Petrović"
+    given-names: "Nikola"
+version: "0.1.0"

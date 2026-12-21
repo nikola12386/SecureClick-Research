@@ -1,0 +1,3 @@
+# The frozen audit checks original file bytes (including CRLF).
+# Disable Git newline conversion for every tracked artifact.
+* -text

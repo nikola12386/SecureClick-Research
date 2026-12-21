@@ -1,0 +1,333 @@
+{
+  "protocol": "SCRF phase2 fixed-v2",
+  "protocol_amendment": {
+    "previous_protocol": "SCRF phase2 fixed-v1",
+    "date": "2026-12-21",
+    "reason": "Availability check only, before model fitting/evaluation. September and October 2022 cannot support binary evaluation.",
+    "raw_month_class_counts_user_audit": {
+      "2022-09": {
+        "benign": 1,
+        "phishing": 132986
+      },
+      "2022-10": {
+        "benign": 0,
+        "phishing": 99197
+      },
+      "2022-11": {
+        "benign": 422740,
+        "phishing": 66796
+      },
+      "2022-12": {
+        "benign": 413382,
+        "phishing": 68004
+      },
+      "2023-01": {
+        "benign": 425724,
+        "phishing": 58370
+      },
+      "2023-02": {
+        "benign": 264709,
+        "phishing": 44200
+      }
+    },
+    "source_total_rows": 18001121,
+    "old_test_design": "6 months x 1000 per class",
+    "new_test_design": "4 months x 1500 per class; unchanged total 12000",
+    "train_validation_unchanged": true
+  },
+  "original_sha256": "902bf622503749eaba578d65a2f5a8551554ea1e3bccf039972942e4a76ef731",
+  "external_sha256": "ec325ff0557bedd712d627b2bbfe9b855d1c1b3fbf65c59146565a4913de8032",
+  "original_audit_sha256": "c09413a2fcd956165f32832857813aeeec68f2c75b2285db283a6db6568fda7d",
+  "original_metrics_sha256": "c2dd983bb06d5e6fb5cd82548b00a798fa2833bb42bc85d9e2902a2ec72551f0",
+  "manifest": {
+    "protocol": "SCRF phase2 fixed-v2",
+    "protocol_amendment": {
+      "previous_protocol": "SCRF phase2 fixed-v1",
+      "date": "2026-12-21",
+      "reason": "Availability check only, before model fitting/evaluation. September and October 2022 cannot support binary evaluation.",
+      "raw_month_class_counts_user_audit": {
+        "2022-09": {
+          "benign": 1,
+          "phishing": 132986
+        },
+        "2022-10": {
+          "benign": 0,
+          "phishing": 99197
+        },
+        "2022-11": {
+          "benign": 422740,
+          "phishing": 66796
+        },
+        "2022-12": {
+          "benign": 413382,
+          "phishing": 68004
+        },
+        "2023-01": {
+          "benign": 425724,
+          "phishing": 58370
+        },
+        "2023-02": {
+          "benign": 264709,
+          "phishing": 44200
+        }
+      },
+      "source_total_rows": 18001121,
+      "old_test_design": "6 months x 1000 per class",
+      "new_test_design": "4 months x 1500 per class; unchanged total 12000",
+      "train_validation_unchanged": true
+    },
+    "dataset": "DeepInstinct/DeepURLBench",
+    "declared_revision": "945f24e377db6a605e6a43a18e479451d9c1e61d",
+    "source_parquet_sha256": "de344c0b7000483cca57fcbeb11a727dafe40fa670220e17567f008c5b120ff7",
+    "csv_sha256": "ec325ff0557bedd712d627b2bbfe9b855d1c1b3fbf65c59146565a4913de8032",
+    "download_file": "urls_with_dns.parquet",
+    "created_utc": "2026-12-21T11:36:30.204317+00:00",
+    "seed": 2030,
+    "raw_rows_scanned": 18001121,
+    "raw_labels": {
+      "benign": 11832549,
+      "mal": 1509147,
+      "phishing": 4659425
+    },
+    "eligible_before_url_audit": {
+      "train:0": 7004083,
+      "train:1": 2496133,
+      "validation:0": 1718451,
+      "validation:1": 1675890,
+      "2022-11:0": 422740,
+      "2022-11:1": 66796,
+      "2022-12:0": 413382,
+      "2022-12:1": 68004,
+      "2023-01:0": 425724,
+      "2023-01:1": 58370,
+      "2023-02:0": 264709,
+      "2023-02:1": 44200
+    },
+    "selected_before_url_audit": {
+      "train:0": 6000,
+      "train:1": 6000,
+      "validation:0": 3000,
+      "validation:1": 3000,
+      "2022-11:0": 1500,
+      "2022-11:1": 1500,
+      "2022-12:0": 1500,
+      "2022-12:1": 1500,
+      "2023-01:0": 1500,
+      "2023-01:1": 1500,
+      "2023-02:0": 1500,
+      "2023-02:1": 1500
+    },
+    "windows": {
+      "train": 6000,
+      "validation": 3000,
+      "2022-11": 1500,
+      "2022-12": 1500,
+      "2023-01": 1500,
+      "2023-02": 1500
+    },
+    "sample_note": "Uniform random priority per raw-record class and time stratum; not natural prevalence. Deduplication and grouping performed later.",
+    "dns_note": "Archived DNS values have no per-record capture timestamp; first_seen dates refer to URL observation. Not contemporaneous evidence.",
+    "python": "3.15.0",
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1"
+  },
+  "data_audit": {
+    "raw_rows": 30000,
+    "same_label_duplicate_rows_removed": 0,
+    "usable_unique_urls": 30000
+  },
+  "partition_audit": {
+    "original_domain_rows_removed": 3700,
+    "validation_rows_removed_earlier_domains": 233,
+    "test_rows_removed_earlier_domains": 1013,
+    "partitions": {
+      "train": {
+        "n": 10865,
+        "benign": 5356,
+        "phishing": 5509,
+        "registered_domains": 6045,
+        "min_month": "2020-01",
+        "max_month": "2022-05"
+      },
+      "validation": {
+        "n": 5444,
+        "benign": 2620,
+        "phishing": 2824,
+        "registered_domains": 2748,
+        "min_month": "2022-06",
+        "max_month": "2022-08"
+      },
+      "test": {
+        "n": 8745,
+        "benign": 4991,
+        "phishing": 3754,
+        "registered_domains": 7496,
+        "min_month": "2022-11",
+        "max_month": "2023-02"
+      }
+    },
+    "test_months": {
+      "2022-11": {
+        "n": 2213,
+        "benign": 1255,
+        "phishing": 958,
+        "registered_domains": 1936,
+        "min_month": "2022-11",
+        "max_month": "2022-11"
+      },
+      "2022-12": {
+        "n": 2203,
+        "benign": 1265,
+        "phishing": 938,
+        "registered_domains": 1902,
+        "min_month": "2022-12",
+        "max_month": "2022-12"
+      },
+      "2023-01": {
+        "n": 2065,
+        "benign": 1258,
+        "phishing": 807,
+        "registered_domains": 1879,
+        "min_month": "2023-01",
+        "max_month": "2023-01"
+      },
+      "2023-02": {
+        "n": 2264,
+        "benign": 1213,
+        "phishing": 1051,
+        "registered_domains": 1917,
+        "min_month": "2023-02",
+        "max_month": "2023-02"
+      }
+    }
+  },
+  "dns_coverage_by_label": {
+    "train": {
+      "0": {
+        "n": 5356,
+        "ttl_available": 5347,
+        "ip_count_available": 5356,
+        "both_available": 5347
+      },
+      "1": {
+        "n": 5509,
+        "ttl_available": 5507,
+        "ip_count_available": 5509,
+        "both_available": 5507
+      }
+    },
+    "validation": {
+      "0": {
+        "n": 2620,
+        "ttl_available": 2619,
+        "ip_count_available": 2620,
+        "both_available": 2619
+      },
+      "1": {
+        "n": 2824,
+        "ttl_available": 2824,
+        "ip_count_available": 2824,
+        "both_available": 2824
+      }
+    },
+    "test": {
+      "0": {
+        "n": 4991,
+        "ttl_available": 4979,
+        "ip_count_available": 4991,
+        "both_available": 4979
+      },
+      "1": {
+        "n": 3754,
+        "ttl_available": 3740,
+        "ip_count_available": 3754,
+        "both_available": 3740
+      }
+    }
+  },
+  "python": "3.15.0",
+  "sklearn": "1.10.0",
+  "numpy": "2.5.5",
+  "psl_backend": "tldextract packaged PSL",
+  "seed": 2031,
+  "bootstrap_seed": 2032,
+  "bootstrap_iterations": 5000,
+  "audit_note": "No test threshold tuning; original models refit using original learning protocol and original test metrics checked. No shared registered domains with original sample in external sample. External source is different but upstream overlap cannot be excluded. Test September and October 2022 omitted because the raw-count audit found respectively one and zero benign URLs; the test moved to four months without examining model performance. Dates first appeared on VirusTotal, not first compromise. Labels finalized retrospectively. A is cross-dataset transfer from later corpus to older one, not prospective. B lexical is first-seen chronological; archived DNS values have no capture timestamp and may postdate first_seen. M4 and missingness control are exploratory, not leakage-safe timing evidence. Balanced sampling before audit, not prevalence. Bootstrap individual CIs unadjusted, conditional on sample and fitted models.",
+  "architecture": {
+    "test_rows": 8745,
+    "baseline_identical": 8745,
+    "extended_identical": 8745,
+    "base_features_preserved": 8745,
+    "baseline_features": 21,
+    "extended_features": 25,
+    "new_modules": [
+      "ArchivedTTLAnalyzer",
+      "ArchivedIPCountAnalyzer"
+    ],
+    "core_sha256_before": {
+      "framework.py": "30e4aeeacfb13f993739306f126aa2d1a4677df710592be50942b742312fb585",
+      "experiment.py": "f61c39bb1f3534fab07b4688b0cc0ec05894333ca054929cb06d9e2be76fcdfa"
+    },
+    "core_sha256_after": {
+      "framework.py": "30e4aeeacfb13f993739306f126aa2d1a4677df710592be50942b742312fb585",
+      "experiment.py": "f61c39bb1f3534fab07b4688b0cc0ec05894333ca054929cb06d9e2be76fcdfa"
+    },
+    "timing_ms_per_url": {
+      "functional_base": [
+        0.06121344767988001,
+        0.06090638078930226,
+        0.03940650657843851,
+        0.05953205260035479,
+        0.055975951970565006,
+        0.05357699257600147,
+        0.058892635794185,
+        0.05194150943632822,
+        0.06039503715791792,
+        0.062460731848086065
+      ],
+      "oop_dns": [
+        0.06971371068851889,
+        0.07047540309326164,
+        0.071208542021148,
+        0.07135877643992486,
+        0.0715440594585343,
+        0.07136328186597005,
+        0.07330835906052807,
+        0.07052730703422892,
+        0.0729546140721776,
+        0.07094308747784828
+      ],
+      "oop_base": [
+        0.06418730702843323,
+        0.06469422528012232,
+        0.058360594636805915,
+        0.06453240709086447,
+        0.06443188108265263,
+        0.06478108633937939,
+        0.0644513664915178,
+        0.06340773012851172,
+        0.06434186392348194,
+        0.037340503151375715
+      ],
+      "functional_dns": [
+        0.06805345912082168,
+        0.06932873641481019,
+        0.06714608347743085,
+        0.0707735048592082,
+        0.05406126929228734,
+        0.0668863693476916,
+        0.06969385935348262,
+        0.05438458547209112,
+        0.07042399085227458,
+        0.06511128645202836
+      ]
+    },
+    "median_ms_per_url": {
+      "functional_base": 0.059212344197269895,
+      "oop_dns": 0.07128365923053642,
+      "oop_base": 0.0643868725030673,
+      "functional_dns": 0.06759977129912627
+    },
+    "note": "Offline Python feature extraction, warm cache, no acquisition latency. Neither implementation requires modifying old core; no general OOP superiority claim."
+  }
+}

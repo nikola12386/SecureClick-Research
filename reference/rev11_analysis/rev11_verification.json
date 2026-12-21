@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "scope": "Exploratory on original inspected test cohorts",
+  "bootstrap_seed": 2034,
+  "bootstrap_iterations": 5000,
+  "cap_seed": 2035,
+  "caps": [
+    1,
+    5,
+    10
+  ],
+  "test_unchanged": true,
+  "fixed_refits": [
+    "D:HGB:M1_URL",
+    "D:HGB:M3_combined_lexical",
+    "D:HGB:M4_archived_DNS",
+    "D:LR:CHAR_TFIDF_3_5",
+    "D:RF:M1_URL",
+    "D:RF:M3_combined_lexical",
+    "P:HGB:M3_combined_lexical",
+    "P:LR:CHAR_TFIDF_3_5",
+    "P:RF:M3_combined_lexical"
+  ],
+  "fixed_reference_rows_verified": 30,
+  "full_ap_rows_checked": 306,
+  "max_ap_display_audit_difference_pp": 8.083834341920948e-05,
+  "displayed_ap_mismatches": [],
+  "published_strict_gate_status": "FAIL",
+  "comparator_selected_post_hoc": true,
+  "source_and_cohort_checks_pass": true,
+  "no_network_requests": true,
+  "reference_metrics_sha256": "a4fd1470c991ee515c1f3bb1167cb7894e3d4c46e6b18399911c02f191e32fb4"
+}

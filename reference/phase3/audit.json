@@ -1,0 +1,305 @@
+{
+  "protocol": "SCRF phase3 post-review fixed-v1",
+  "phresh_sha256": "902bf622503749eaba578d65a2f5a8551554ea1e3bccf039972942e4a76ef731",
+  "deep_sha256": "ec325ff0557bedd712d627b2bbfe9b855d1c1b3fbf65c59146565a4913de8032",
+  "phresh_manifest": {
+    "dataset": "phreshphish/phreshphish",
+    "commit": "eca603e0ecd4f698f8d4d226c088659e72681239",
+    "collected_at": "2026-12-21T10:37:23.433735+00:00",
+    "seed": 2027,
+    "sampling": "per-class reservoir within bounded source prefix; balanced, not real prevalence",
+    "max_scan_per_split": 40000,
+    "counts": {
+      "train": {
+        "scanned": 40000,
+        "eligible": {
+          "0": 21725,
+          "1": 17925
+        },
+        "selected": 6000
+      },
+      "test": {
+        "scanned": 40000,
+        "eligible": {
+          "0": 21261,
+          "1": 18358
+        },
+        "selected": 4000
+      }
+    },
+    "csv_sha256": "902bf622503749eaba578d65a2f5a8551554ea1e3bccf039972942e4a76ef731",
+    "warning": "Data contains URL strings; keep local. Review upstream terms before redistributing."
+  },
+  "deep_manifest": {
+    "protocol": "SCRF phase2 fixed-v2",
+    "protocol_amendment": {
+      "previous_protocol": "SCRF phase2 fixed-v1",
+      "date": "2026-12-21",
+      "reason": "Availability check only, before model fitting/evaluation. September and October 2022 cannot support binary evaluation.",
+      "raw_month_class_counts_user_audit": {
+        "2022-09": {
+          "benign": 1,
+          "phishing": 132986
+        },
+        "2022-10": {
+          "benign": 0,
+          "phishing": 99197
+        },
+        "2022-11": {
+          "benign": 422740,
+          "phishing": 66796
+        },
+        "2022-12": {
+          "benign": 413382,
+          "phishing": 68004
+        },
+        "2023-01": {
+          "benign": 425724,
+          "phishing": 58370
+        },
+        "2023-02": {
+          "benign": 264709,
+          "phishing": 44200
+        }
+      },
+      "source_total_rows": 18001121,
+      "old_test_design": "6 months x 1000 per class",
+      "new_test_design": "4 months x 1500 per class; unchanged total 12000",
+      "train_validation_unchanged": true
+    },
+    "dataset": "DeepInstinct/DeepURLBench",
+    "declared_revision": "945f24e377db6a605e6a43a18e479451d9c1e61d",
+    "source_parquet_sha256": "de344c0b7000483cca57fcbeb11a727dafe40fa670220e17567f008c5b120ff7",
+    "csv_sha256": "ec325ff0557bedd712d627b2bbfe9b855d1c1b3fbf65c59146565a4913de8032",
+    "download_file": "urls_with_dns.parquet",
+    "created_utc": "2026-12-21T11:36:30.204317+00:00",
+    "seed": 2030,
+    "raw_rows_scanned": 18001121,
+    "raw_labels": {
+      "benign": 11832549,
+      "mal": 1509147,
+      "phishing": 4659425
+    },
+    "eligible_before_url_audit": {
+      "train:0": 7004083,
+      "train:1": 2496133,
+      "validation:0": 1718451,
+      "validation:1": 1675890,
+      "2022-11:0": 422740,
+      "2022-11:1": 66796,
+      "2022-12:0": 413382,
+      "2022-12:1": 68004,
+      "2023-01:0": 425724,
+      "2023-01:1": 58370,
+      "2023-02:0": 264709,
+      "2023-02:1": 44200
+    },
+    "selected_before_url_audit": {
+      "train:0": 6000,
+      "train:1": 6000,
+      "validation:0": 3000,
+      "validation:1": 3000,
+      "2022-11:0": 1500,
+      "2022-11:1": 1500,
+      "2022-12:0": 1500,
+      "2022-12:1": 1500,
+      "2023-01:0": 1500,
+      "2023-01:1": 1500,
+      "2023-02:0": 1500,
+      "2023-02:1": 1500
+    },
+    "windows": {
+      "train": 6000,
+      "validation": 3000,
+      "2022-11": 1500,
+      "2022-12": 1500,
+      "2023-01": 1500,
+      "2023-02": 1500
+    },
+    "sample_note": "Uniform random priority per raw-record class and time stratum; not natural prevalence. Deduplication and grouping performed later.",
+    "dns_note": "Archived DNS values have no per-record capture timestamp; first_seen dates refer to URL observation. Not contemporaneous evidence.",
+    "python": "3.15.0",
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1"
+  },
+  "phresh_load": {
+    "input_rows": 10000,
+    "conflicting_unique_urls_removed": 0,
+    "usable_unique_urls": 10000
+  },
+  "deep_load": {
+    "raw_rows": 30000,
+    "same_label_duplicate_rows_removed": 0,
+    "usable_unique_urls": 30000
+  },
+  "phresh_split": {
+    "official_train_rows_removed_for_test_domain_overlap": 2420,
+    "strategy": "preserve official test; grouped validation within decontaminated train",
+    "partitions": {
+      "train": {
+        "n": 2863,
+        "phish": 1169,
+        "benign": 1694,
+        "domains": 2459,
+        "sources": {
+          "phreshphish/phreshphish": 2863
+        }
+      },
+      "validation": {
+        "n": 717,
+        "phish": 292,
+        "benign": 425,
+        "domains": 616,
+        "sources": {
+          "phreshphish/phreshphish": 717
+        }
+      },
+      "test": {
+        "n": 4000,
+        "phish": 2000,
+        "benign": 2000,
+        "domains": 2629,
+        "sources": {
+          "phreshphish/phreshphish": 4000
+        }
+      }
+    }
+  },
+  "deep_split": {
+    "original_domain_rows_removed": 3700,
+    "validation_rows_removed_earlier_domains": 233,
+    "test_rows_removed_earlier_domains": 1013,
+    "partitions": {
+      "train": {
+        "n": 10865,
+        "benign": 5356,
+        "phishing": 5509,
+        "registered_domains": 6045,
+        "min_month": "2020-01",
+        "max_month": "2022-05"
+      },
+      "validation": {
+        "n": 5444,
+        "benign": 2620,
+        "phishing": 2824,
+        "registered_domains": 2748,
+        "min_month": "2022-06",
+        "max_month": "2022-08"
+      },
+      "test": {
+        "n": 8745,
+        "benign": 4991,
+        "phishing": 3754,
+        "registered_domains": 7496,
+        "min_month": "2022-11",
+        "max_month": "2023-02"
+      }
+    },
+    "test_months": {
+      "2022-11": {
+        "n": 2213,
+        "benign": 1255,
+        "phishing": 958,
+        "registered_domains": 1936,
+        "min_month": "2022-11",
+        "max_month": "2022-11"
+      },
+      "2022-12": {
+        "n": 2203,
+        "benign": 1265,
+        "phishing": 938,
+        "registered_domains": 1902,
+        "min_month": "2022-12",
+        "max_month": "2022-12"
+      },
+      "2023-01": {
+        "n": 2065,
+        "benign": 1258,
+        "phishing": 807,
+        "registered_domains": 1879,
+        "min_month": "2023-01",
+        "max_month": "2023-01"
+      },
+      "2023-02": {
+        "n": 2264,
+        "benign": 1213,
+        "phishing": 1051,
+        "registered_domains": 1917,
+        "min_month": "2023-02",
+        "max_month": "2023-02"
+      }
+    }
+  },
+  "previous_seed_phresh": 2027,
+  "previous_seed_deep": 2031,
+  "dns_coverage": {
+    "train": {
+      "0": {
+        "n": 5356,
+        "ttl_available": 5347,
+        "ip_count_available": 5356,
+        "both_available": 5347
+      },
+      "1": {
+        "n": 5509,
+        "ttl_available": 5507,
+        "ip_count_available": 5509,
+        "both_available": 5507
+      }
+    },
+    "validation": {
+      "0": {
+        "n": 2620,
+        "ttl_available": 2619,
+        "ip_count_available": 2620,
+        "both_available": 2619
+      },
+      "1": {
+        "n": 2824,
+        "ttl_available": 2824,
+        "ip_count_available": 2824,
+        "both_available": 2824
+      }
+    },
+    "test": {
+      "0": {
+        "n": 4991,
+        "ttl_available": 4979,
+        "ip_count_available": 4991,
+        "both_available": 4979
+      },
+      "1": {
+        "n": 3754,
+        "ttl_available": 3740,
+        "ip_count_available": 3754,
+        "both_available": 3740
+      }
+    }
+  },
+  "core_sha256": {
+    "framework.py": "30e4aeeacfb13f993739306f126aa2d1a4677df710592be50942b742312fb585",
+    "experiment.py": "f61c39bb1f3534fab07b4688b0cc0ec05894333ca054929cb06d9e2be76fcdfa",
+    "phase2_evaluate.py": "16e6c1ea0a476e04a99b6721c95213ee5afba62766a36fffddf4b90ae4593801"
+  },
+  "python": "3.15.0",
+  "python_full": "3.15.0 (tags/v3.15.0:d220409, Oct  9 2026, 11:55:56) [MSC v.1951 64 bit (AMD64)]",
+  "sklearn": "1.10.0",
+  "numpy": "2.5.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "cpu_count": 14,
+  "psl_backend": "tldextract packaged PSL",
+  "bootstrap_seed": 2034,
+  "bootstrap_iterations": 5000,
+  "protocol_note": "Post-review exploratory extension on reused test sets; no test-driven threshold or hyperparameter optimization. A/C are source transfers, not an isolated time effect. B lexical is chronological by first_seen. DNS is retrospective and may contain post-observation information.",
+  "source_sha256": {
+    "phase3_evaluate.py": "410bf2ec2195b8622941e825ac972ab632f8fc33bb275ab0c29e4984a1f92f3b",
+    "framework.py": "30e4aeeacfb13f993739306f126aa2d1a4677df710592be50942b742312fb585",
+    "experiment.py": "f61c39bb1f3534fab07b4688b0cc0ec05894333ca054929cb06d9e2be76fcdfa",
+    "phase2_evaluate.py": "16e6c1ea0a476e04a99b6721c95213ee5afba62766a36fffddf4b90ae4593801",
+    "phase2_analyzers.py": "37ab84c1b01ac1a64453a3c19e29ad21a4d584def97cfee02dce95dc887273db",
+    "phase2_collect.py": "8ff3ab52d73173259b33fcf295a6267aecf343a99e57ec7e0f03a484390b1adf"
+  },
+  "original_lr_reproduction": "All prior P/A/B max-F1 and A/B low-FPR LR confusion counts, thresholds and ranking metrics verified."
+}

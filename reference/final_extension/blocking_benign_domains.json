@@ -1,0 +1,34 @@
+{
+  "scope": "DeepURLBench validation only; no network or historical provider inference",
+  "n_blockers": 44,
+  "validation_benign": 2620,
+  "validation_phishing": 2824,
+  "max_phishing_score": 0.9964129161510411,
+  "maximum_blocking_score": 0.9977479221797332,
+  "minimum_blocking_score": 0.9967673502192801,
+  "registered_domains": {
+    "available": 44,
+    "missing": 0,
+    "distinct_values": 1,
+    "group_sizes_descending": [
+      44
+    ]
+  },
+  "row_source_metadata": {
+    "available": 44,
+    "missing": 0,
+    "distinct_values": 1,
+    "group_sizes_descending": [
+      44
+    ]
+  },
+  "row_source_is_declared_dataset_id": true,
+  "archived_source_fields": {},
+  "archived_provider_fields": {},
+  "raw_field_names": [
+    "archived_ip_count",
+    "archived_ttl"
+  ],
+  "note": "Grouping uses exact nonmissing metadata strings. Dataset-level source labels do not establish a common upstream feed/host/provider. No raw URLs, domains, IP identities, or source-field values are exported. No live DNS/ASN queries.",
+  "provider_status": "No populated explicit provider field identified; provider identity cannot be established from this archive."
+}

@@ -1,0 +1,25 @@
+{
+  "status": "AUTHOR_APPROVED_CONTINUATION",
+  "original_strict_reproduction_status": "FAIL",
+  "strict_failure_fields": {
+    "average_precision": 8
+  },
+  "ap_display_agreement": true,
+  "auc_display_agreement": true,
+  "total_cells_checked": 7734,
+  "differences_by_field": {
+    "average_precision": 18,
+    "threshold": 14,
+    "roc_auc": 2
+  },
+  "maximum_ranking_absolute_difference": 8.083834341920948e-07,
+  "maximum_ranking_difference_pp": 8.083834341920948e-05,
+  "reason": "All published Table I-IV values were independently checked against the manuscript; exact specified replay bytes approved after review. Do not claim bitwise or strict-tolerance reproduction.",
+  "approved_replay_sha256": {
+    "reproduction_report.json": "b7cc109ded4dc76ba6bc9728df58cf4f8afbd4089eccddd1ade2f815b8c2f174",
+    "reproduced_metrics.csv": "2dadc5011c8dcaa2292b100223b41bb62e2eeb30b0a2959ffd9ff29ceb152d39",
+    "reproduced_monthly_metrics.csv": "dfe1a20843a27fc16ce3478dc6e064b7c234bd84ee04a7b33d1afc869563c728",
+    "reproduced_complete_dns_sensitivity.csv": "30c53484d22943797bbf9e2c6c6e1ae03113fafa0c2fccb783b1cb4bb8aaf724",
+    "reproduced_paired_bootstrap.csv": "6092f8ed331ed74907089c86242e4e7bccc91ba93080c096f7cc627e1deeadcd"
+  }
+}

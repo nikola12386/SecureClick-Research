@@ -1,0 +1,720 @@
+{
+  "status": "FAIL",
+  "scope": "Original Phase 3 replay on pinned cohorts; checks against immutable archived aggregates",
+  "comparison_policy": {
+    "roc_auc_average_precision_absolute_tolerance": 1e-07,
+    "ranking_display": "identical two-decimal percentages required",
+    "other_float_absolute_tolerance": 1e-11,
+    "other_float_relative_tolerance": 1e-10,
+    "confusion_counts": "exact",
+    "no_alert_threshold": "exact",
+    "ranking_tolerance_basis": "Original Phase 3 check_legacy tolerance; reviewer-approved after first numerical-only AP deviation."
+  },
+  "reference_sha256": {
+    "audit.json": "651513fff7b53f6f39ee396aa22047b8c5fa0ca701bbb4b41300212d2edd1f02",
+    "metrics.csv": "1523c07c2456fff5ce5ed3533b69125a88464a2811ce0098ba5409977106b374",
+    "monthly_metrics.csv": "231c6720b27fe44754825a923c91642340e78ce8bee3fcf95f1b00d190bc33e1",
+    "complete_dns_sensitivity.csv": "e4b4e53013eaaa7b1dfae75c56e12aa4d74701581cc3ca4a36ea4ceb328fcf7e",
+    "paired_bootstrap.csv": "6092f8ed331ed74907089c86242e4e7bccc91ba93080c096f7cc627e1deeadcd"
+  },
+  "source_sha256": {
+    "phase3_evaluate.py": "410bf2ec2195b8622941e825ac972ab632f8fc33bb275ab0c29e4984a1f92f3b",
+    "framework.py": "30e4aeeacfb13f993739306f126aa2d1a4677df710592be50942b742312fb585",
+    "experiment.py": "f61c39bb1f3534fab07b4688b0cc0ec05894333ca054929cb06d9e2be76fcdfa",
+    "phase2_evaluate.py": "16e6c1ea0a476e04a99b6721c95213ee5afba62766a36fffddf4b90ae4593801",
+    "phase2_analyzers.py": "37ab84c1b01ac1a64453a3c19e29ad21a4d584def97cfee02dce95dc887273db",
+    "phase2_collect.py": "8ff3ab52d73173259b33fcf295a6267aecf343a99e57ec7e0f03a484390b1adf"
+  },
+  "phresh_sha256": "902bf622503749eaba578d65a2f5a8551554ea1e3bccf039972942e4a76ef731",
+  "deep_sha256": "ec325ff0557bedd712d627b2bbfe9b855d1c1b3fbf65c59146565a4913de8032",
+  "partitions": {
+    "PhreshPhish": {
+      "official_train_rows_removed_for_test_domain_overlap": 2420,
+      "strategy": "preserve official test; grouped validation within decontaminated train",
+      "partitions": {
+        "train": {
+          "n": 2863,
+          "phish": 1169,
+          "benign": 1694,
+          "domains": 2459,
+          "sources": {
+            "phreshphish/phreshphish": 2863
+          }
+        },
+        "validation": {
+          "n": 717,
+          "phish": 292,
+          "benign": 425,
+          "domains": 616,
+          "sources": {
+            "phreshphish/phreshphish": 717
+          }
+        },
+        "test": {
+          "n": 4000,
+          "phish": 2000,
+          "benign": 2000,
+          "domains": 2629,
+          "sources": {
+            "phreshphish/phreshphish": 4000
+          }
+        }
+      }
+    },
+    "DeepURLBench": {
+      "original_domain_rows_removed": 3700,
+      "validation_rows_removed_earlier_domains": 233,
+      "test_rows_removed_earlier_domains": 1013,
+      "partitions": {
+        "train": {
+          "n": 10865,
+          "benign": 5356,
+          "phishing": 5509,
+          "registered_domains": 6045,
+          "min_month": "2020-01",
+          "max_month": "2022-05"
+        },
+        "validation": {
+          "n": 5444,
+          "benign": 2620,
+          "phishing": 2824,
+          "registered_domains": 2748,
+          "min_month": "2022-06",
+          "max_month": "2022-08"
+        },
+        "test": {
+          "n": 8745,
+          "benign": 4991,
+          "phishing": 3754,
+          "registered_domains": 7496,
+          "min_month": "2022-11",
+          "max_month": "2023-02"
+        }
+      },
+      "test_months": {
+        "2022-11": {
+          "n": 2213,
+          "benign": 1255,
+          "phishing": 958,
+          "registered_domains": 1936,
+          "min_month": "2022-11",
+          "max_month": "2022-11"
+        },
+        "2022-12": {
+          "n": 2203,
+          "benign": 1265,
+          "phishing": 938,
+          "registered_domains": 1902,
+          "min_month": "2022-12",
+          "max_month": "2022-12"
+        },
+        "2023-01": {
+          "n": 2065,
+          "benign": 1258,
+          "phishing": 807,
+          "registered_domains": 1879,
+          "min_month": "2023-01",
+          "max_month": "2023-01"
+        },
+        "2023-02": {
+          "n": 2264,
+          "benign": 1213,
+          "phishing": 1051,
+          "registered_domains": 1917,
+          "min_month": "2023-02",
+          "max_month": "2023-02"
+        }
+      }
+    }
+  },
+  "environment": {
+    "python": "3.15.0",
+    "numpy": "2.5.5",
+    "sklearn": "1.10.0",
+    "psl_backend": "tldextract packaged PSL"
+  },
+  "comparisons": {
+    "metrics.csv": {
+      "rows": 84,
+      "cells_checked": 2016,
+      "status": "FAIL",
+      "numeric_differences": [
+        {
+          "key": [
+            "C_deep_to_phresh",
+            "RF",
+            "M1_URL",
+            "val_F1"
+          ],
+          "field": "average_precision",
+          "replay": "0.7802830554415965",
+          "original": "0.7802831265933486",
+          "absolute_difference": 7.115175215677283e-08,
+          "accepted": true
+        },
+        {
+          "key": [
+            "C_deep_to_phresh",
+            "RF",
+            "M1_URL",
+            "val_FPR_1pct"
+          ],
+          "field": "average_precision",
+          "replay": "0.7802830554415965",
+          "original": "0.7802831265933486",
+          "absolute_difference": 7.115175215677283e-08,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M2_domain",
+            "val_FPR_1pct"
+          ],
+          "field": "threshold",
+          "replay": "0.666501443001443",
+          "original": "0.6665014430014429",
+          "absolute_difference": 1.1102230246251565e-16,
+          "accepted": true
+        },
+        {
+          "key": [
+            "C_deep_to_phresh",
+            "RF",
+            "M2_domain",
+            "val_FPR_1pct"
+          ],
+          "field": "threshold",
+          "replay": "0.666501443001443",
+          "original": "0.6665014430014429",
+          "absolute_difference": 1.1102230246251565e-16,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M3_combined_lexical",
+            "val_F1"
+          ],
+          "field": "average_precision",
+          "replay": "0.7605689578398093",
+          "original": "0.7605689342552105",
+          "absolute_difference": 2.3584598718429106e-08,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M3_combined_lexical",
+            "val_FPR_1pct"
+          ],
+          "field": "threshold",
+          "replay": "0.6900671513085631",
+          "original": "0.690067151308563",
+          "absolute_difference": 1.1102230246251565e-16,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M3_combined_lexical",
+            "val_FPR_1pct"
+          ],
+          "field": "average_precision",
+          "replay": "0.7605689578398093",
+          "original": "0.7605689342552105",
+          "absolute_difference": 2.3584598718429106e-08,
+          "accepted": true
+        },
+        {
+          "key": [
+            "C_deep_to_phresh",
+            "RF",
+            "M3_combined_lexical",
+            "val_FPR_1pct"
+          ],
+          "field": "threshold",
+          "replay": "0.6900671513085631",
+          "original": "0.690067151308563",
+          "absolute_difference": 1.1102230246251565e-16,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M4_archived_DNS",
+            "val_F1"
+          ],
+          "field": "average_precision",
+          "replay": "0.7914815813127688",
+          "original": "0.7914816404113936",
+          "absolute_difference": 5.9098624771714015e-08,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M4_archived_DNS",
+            "val_FPR_1pct"
+          ],
+          "field": "average_precision",
+          "replay": "0.7914815813127688",
+          "original": "0.7914816404113936",
+          "absolute_difference": 5.9098624771714015e-08,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M4_missingness_only",
+            "val_F1"
+          ],
+          "field": "average_precision",
+          "replay": "0.7635438575153332",
+          "original": "0.7635437224861736",
+          "absolute_difference": 1.350291595203501e-07,
+          "accepted": false
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M4_missingness_only",
+            "val_FPR_1pct"
+          ],
+          "field": "average_precision",
+          "replay": "0.7635438575153332",
+          "original": "0.7635437224861736",
+          "absolute_difference": 1.350291595203501e-07,
+          "accepted": false
+        }
+      ],
+      "failures": [
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M4_missingness_only",
+            "val_F1"
+          ],
+          "field": "average_precision",
+          "replay": "0.7635438575153332",
+          "original": "0.7635437224861736"
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M4_missingness_only",
+            "val_FPR_1pct"
+          ],
+          "field": "average_precision",
+          "replay": "0.7635438575153332",
+          "original": "0.7635437224861736"
+        }
+      ]
+    },
+    "monthly_metrics.csv": {
+      "rows": 192,
+      "cells_checked": 3648,
+      "status": "FAIL",
+      "numeric_differences": [
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M2_domain",
+            "val_FPR_1pct",
+            "2022-11"
+          ],
+          "field": "threshold",
+          "replay": "0.666501443001443",
+          "original": "0.6665014430014429",
+          "absolute_difference": 1.1102230246251565e-16,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M2_domain",
+            "val_FPR_1pct",
+            "2022-12"
+          ],
+          "field": "threshold",
+          "replay": "0.666501443001443",
+          "original": "0.6665014430014429",
+          "absolute_difference": 1.1102230246251565e-16,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M2_domain",
+            "val_FPR_1pct",
+            "2023-01"
+          ],
+          "field": "threshold",
+          "replay": "0.666501443001443",
+          "original": "0.6665014430014429",
+          "absolute_difference": 1.1102230246251565e-16,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M2_domain",
+            "val_FPR_1pct",
+            "2023-02"
+          ],
+          "field": "threshold",
+          "replay": "0.666501443001443",
+          "original": "0.6665014430014429",
+          "absolute_difference": 1.1102230246251565e-16,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M3_combined_lexical",
+            "val_F1",
+            "2022-11"
+          ],
+          "field": "roc_auc",
+          "replay": "0.8049102130101722",
+          "original": "0.8049102130101723",
+          "absolute_difference": 1.1102230246251565e-16,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M3_combined_lexical",
+            "val_F1",
+            "2022-11"
+          ],
+          "field": "average_precision",
+          "replay": "0.7446912286236202",
+          "original": "0.7446908804876886",
+          "absolute_difference": 3.481359316381827e-07,
+          "accepted": false
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M3_combined_lexical",
+            "val_FPR_1pct",
+            "2022-11"
+          ],
+          "field": "threshold",
+          "replay": "0.6900671513085631",
+          "original": "0.690067151308563",
+          "absolute_difference": 1.1102230246251565e-16,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M3_combined_lexical",
+            "val_FPR_1pct",
+            "2022-11"
+          ],
+          "field": "roc_auc",
+          "replay": "0.8049102130101722",
+          "original": "0.8049102130101723",
+          "absolute_difference": 1.1102230246251565e-16,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M3_combined_lexical",
+            "val_FPR_1pct",
+            "2022-11"
+          ],
+          "field": "average_precision",
+          "replay": "0.7446912286236202",
+          "original": "0.7446908804876886",
+          "absolute_difference": 3.481359316381827e-07,
+          "accepted": false
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M3_combined_lexical",
+            "val_FPR_1pct",
+            "2022-12"
+          ],
+          "field": "threshold",
+          "replay": "0.6900671513085631",
+          "original": "0.690067151308563",
+          "absolute_difference": 1.1102230246251565e-16,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M3_combined_lexical",
+            "val_FPR_1pct",
+            "2023-01"
+          ],
+          "field": "threshold",
+          "replay": "0.6900671513085631",
+          "original": "0.690067151308563",
+          "absolute_difference": 1.1102230246251565e-16,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M3_combined_lexical",
+            "val_FPR_1pct",
+            "2023-02"
+          ],
+          "field": "threshold",
+          "replay": "0.6900671513085631",
+          "original": "0.690067151308563",
+          "absolute_difference": 1.1102230246251565e-16,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M4_archived_DNS",
+            "val_F1",
+            "2022-11"
+          ],
+          "field": "average_precision",
+          "replay": "0.7890391908693263",
+          "original": "0.7890399992527605",
+          "absolute_difference": 8.083834341920948e-07,
+          "accepted": false
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M4_archived_DNS",
+            "val_FPR_1pct",
+            "2022-11"
+          ],
+          "field": "average_precision",
+          "replay": "0.7890391908693263",
+          "original": "0.7890399992527605",
+          "absolute_difference": 8.083834341920948e-07,
+          "accepted": false
+        }
+      ],
+      "failures": [
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M3_combined_lexical",
+            "val_F1",
+            "2022-11"
+          ],
+          "field": "average_precision",
+          "replay": "0.7446912286236202",
+          "original": "0.7446908804876886"
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M3_combined_lexical",
+            "val_FPR_1pct",
+            "2022-11"
+          ],
+          "field": "average_precision",
+          "replay": "0.7446912286236202",
+          "original": "0.7446908804876886"
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M4_archived_DNS",
+            "val_F1",
+            "2022-11"
+          ],
+          "field": "average_precision",
+          "replay": "0.7890391908693263",
+          "original": "0.7890399992527605"
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M4_archived_DNS",
+            "val_FPR_1pct",
+            "2022-11"
+          ],
+          "field": "average_precision",
+          "replay": "0.7890391908693263",
+          "original": "0.7890399992527605"
+        }
+      ]
+    },
+    "complete_dns_sensitivity.csv": {
+      "rows": 30,
+      "cells_checked": 540,
+      "status": "FAIL",
+      "numeric_differences": [
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M2_domain",
+            "val_FPR_1pct"
+          ],
+          "field": "threshold",
+          "replay": "0.666501443001443",
+          "original": "0.6665014430014429",
+          "absolute_difference": 1.1102230246251565e-16,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M3_combined_lexical",
+            "val_F1"
+          ],
+          "field": "average_precision",
+          "replay": "0.7598826201062003",
+          "original": "0.7598825962801838",
+          "absolute_difference": 2.382601649308924e-08,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M3_combined_lexical",
+            "val_FPR_1pct"
+          ],
+          "field": "threshold",
+          "replay": "0.6900671513085631",
+          "original": "0.690067151308563",
+          "absolute_difference": 1.1102230246251565e-16,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M3_combined_lexical",
+            "val_FPR_1pct"
+          ],
+          "field": "average_precision",
+          "replay": "0.7598826201062003",
+          "original": "0.7598825962801838",
+          "absolute_difference": 2.382601649308924e-08,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M4_archived_DNS",
+            "val_F1"
+          ],
+          "field": "average_precision",
+          "replay": "0.7909864787935597",
+          "original": "0.7909865384646254",
+          "absolute_difference": 5.967106575521797e-08,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M4_archived_DNS",
+            "val_FPR_1pct"
+          ],
+          "field": "average_precision",
+          "replay": "0.7909864787935597",
+          "original": "0.7909865384646254",
+          "absolute_difference": 5.967106575521797e-08,
+          "accepted": true
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M4_missingness_only",
+            "val_F1"
+          ],
+          "field": "average_precision",
+          "replay": "0.7628808533230262",
+          "original": "0.7628807167654781",
+          "absolute_difference": 1.3655754815822263e-07,
+          "accepted": false
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M4_missingness_only",
+            "val_FPR_1pct"
+          ],
+          "field": "average_precision",
+          "replay": "0.7628808533230262",
+          "original": "0.7628807167654781",
+          "absolute_difference": 1.3655754815822263e-07,
+          "accepted": false
+        }
+      ],
+      "failures": [
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M4_missingness_only",
+            "val_F1"
+          ],
+          "field": "average_precision",
+          "replay": "0.7628808533230262",
+          "original": "0.7628807167654781"
+        },
+        {
+          "key": [
+            "B_deep_chronological",
+            "RF",
+            "M4_missingness_only",
+            "val_FPR_1pct"
+          ],
+          "field": "average_precision",
+          "replay": "0.7628808533230262",
+          "original": "0.7628807167654781"
+        }
+      ]
+    },
+    "paired_bootstrap.csv": {
+      "rows": 170,
+      "cells_checked": 1530,
+      "status": "PASS",
+      "numeric_differences": [],
+      "failures": []
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "seed": 2027,
+  "input_sha256": "902bf622503749eaba578d65a2f5a8551554ea1e3bccf039972942e4a76ef731",
+  "python": "3.15.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "sklearn": "1.10.0",
+  "psl_backend": "tldextract packaged PSL",
+  "load": {
+    "input_rows": 10000,
+    "conflicting_unique_urls_removed": 0,
+    "usable_unique_urls": 10000
+  },
+  "split": {
+    "official_train_rows_removed_for_test_domain_overlap": 2420,
+    "strategy": "preserve official test; grouped validation within decontaminated train",
+    "partitions": {
+      "train": {
+        "n": 2863,
+        "phish": 1169,
+        "benign": 1694,
+        "domains": 2459,
+        "sources": {
+          "phreshphish/phreshphish": 2863
+        }
+      },
+      "validation": {
+        "n": 717,
+        "phish": 292,
+        "benign": 425,
+        "domains": 616,
+        "sources": {
+          "phreshphish/phreshphish": 717
+        }
+      },
+      "test": {
+        "n": 4000,
+        "phish": 2000,
+        "benign": 2000,
+        "domains": 2629,
+        "sources": {
+          "phreshphish/phreshphish": 4000
+        }
+      }
+    }
+  },
+  "note": "No URL fetched; no target/source/date/label used as model features.",
+  "bootstrap": {
+    "M1_URL": {
+      "valid_replicates": 500,
+      "f1_ci95": [
+        0.7863758668298346,
+        0.8625039519296575
+      ],
+      "fpr_ci95": [
+        0.1347617560937449,
+        0.20237245062085824
+      ]
+    },
+    "M2_domain": {
+      "valid_replicates": 500,
+      "f1_ci95": [
+        0.6905544208314915,
+        0.8021677483346167
+      ],
+      "fpr_ci95": [
+        0.25060710221606974,
+        0.3279187764238321
+      ]
+    },
+    "M3_combined_lexical": {
+      "valid_replicates": 500,
+      "f1_ci95": [
+        0.806106211361261,
+        0.8790532450937263
+      ],
+      "fpr_ci95": [
+        0.095992630606837,
+        0.14035957304350533
+      ]
+    }
+  },
+  "equivalence": {
+    "test_rows": 4000,
+    "identical": true,
+    "milliseconds_per_row_repeated_warm_cache": {
+      "oop": [
+        0.06313762499485165,
+        0.06269787499331869,
+        0.06426089999149553,
+        0.06394127500243485,
+        0.06389742501778528,
+        0.06456550001166761,
+        0.06671755001298152
+      ],
+      "procedural": [
+        0.05893145001027733,
+        0.05985532500199042,
+        0.061042249988531694,
+        0.04939627498970367,
+        0.06227189998026006,
+        0.06102319998899475,
+        0.06110762499156408
+      ]
+    }
+  }
+}

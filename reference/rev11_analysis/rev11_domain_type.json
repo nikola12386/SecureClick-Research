@@ -1,0 +1,11 @@
+{
+  "n_blocking_urls": 44,
+  "distinct_registered_domains": 1,
+  "raw_field_names": [
+    "archived_ip_count",
+    "archived_ttl"
+  ],
+  "domain_type": "not reliably identifiable from available archived metadata",
+  "method": "Offline archived fields only; no DNS, HTTP or other network queries.",
+  "no_raw_domain_disclosure": true
+}
